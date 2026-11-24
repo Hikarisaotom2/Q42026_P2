@@ -4,6 +4,7 @@
  */
 package clase_23112026;
 
+import javax.swing.DefaultComboBoxModel;
 import javax.swing.JOptionPane;
 
 /**
@@ -17,6 +18,14 @@ public class Principal extends javax.swing.JFrame {
      */
     public Principal() {
         initComponents();
+        
+        //Crear un nuevo modelo para aasignarselo a la clase combobox 
+        
+        DefaultComboBoxModel nuevoModelo = new DefaultComboBoxModel();
+        jcb_productos.setModel(nuevoModelo);
+        jcb_modificar.setModel(nuevoModelo);
+        jcb_eliminar.setModel(nuevoModelo);
+        
     }
 
     /**
@@ -36,9 +45,22 @@ public class Principal extends javax.swing.JFrame {
         jLabel1 = new javax.swing.JLabel();
         jcb_tipoProducto = new javax.swing.JComboBox<>();
         jp_listar = new javax.swing.JPanel();
+        jcb_productos = new javax.swing.JComboBox<>();
+        lbl_nombreListar = new javax.swing.JLabel();
+        lbl_tipoListar = new javax.swing.JLabel();
+        lbl_mostrarNombre = new javax.swing.JLabel();
+        lbl_mostrarTipo = new javax.swing.JLabel();
         jp_actualizar = new javax.swing.JPanel();
         lbl_Nombre = new javax.swing.JLabel();
+        jcb_modificar = new javax.swing.JComboBox<>();
+        jLabel2 = new javax.swing.JLabel();
+        jLabel3 = new javax.swing.JLabel();
+        txt_nombreModificar = new javax.swing.JTextField();
+        txt_tipoModificar = new javax.swing.JTextField();
+        jButton3 = new javax.swing.JButton();
         jp_eliminar = new javax.swing.JPanel();
+        jcb_eliminar = new javax.swing.JComboBox<>();
+        jButton2 = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -93,49 +115,162 @@ public class Principal extends javax.swing.JFrame {
 
         jTabbedPane1.addTab("Crear", jp_Crear);
 
+        jcb_productos.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        jcb_productos.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jcb_productosActionPerformed(evt);
+            }
+        });
+
+        lbl_nombreListar.setText("Nombre");
+
+        lbl_tipoListar.setText("Tipo");
+
+        lbl_mostrarNombre.setText("jLabel2");
+
+        lbl_mostrarTipo.setText("jLabel3");
+
         javax.swing.GroupLayout jp_listarLayout = new javax.swing.GroupLayout(jp_listar);
         jp_listar.setLayout(jp_listarLayout);
         jp_listarLayout.setHorizontalGroup(
             jp_listarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 566, Short.MAX_VALUE)
+            .addGroup(jp_listarLayout.createSequentialGroup()
+                .addGroup(jp_listarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jp_listarLayout.createSequentialGroup()
+                        .addGap(120, 120, 120)
+                        .addGroup(jp_listarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(lbl_tipoListar)
+                            .addComponent(lbl_nombreListar))
+                        .addGap(47, 47, 47)
+                        .addGroup(jp_listarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(lbl_mostrarNombre)
+                            .addComponent(lbl_mostrarTipo)))
+                    .addGroup(jp_listarLayout.createSequentialGroup()
+                        .addGap(106, 106, 106)
+                        .addComponent(jcb_productos, javax.swing.GroupLayout.PREFERRED_SIZE, 223, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(237, Short.MAX_VALUE))
         );
         jp_listarLayout.setVerticalGroup(
             jp_listarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 309, Short.MAX_VALUE)
+            .addGroup(jp_listarLayout.createSequentialGroup()
+                .addGap(23, 23, 23)
+                .addComponent(jcb_productos, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(45, 45, 45)
+                .addGroup(jp_listarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lbl_nombreListar)
+                    .addComponent(lbl_mostrarNombre))
+                .addGap(18, 18, 18)
+                .addGroup(jp_listarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lbl_tipoListar)
+                    .addComponent(lbl_mostrarTipo))
+                .addContainerGap(166, Short.MAX_VALUE))
         );
 
         jTabbedPane1.addTab("Listar", jp_listar);
 
-        lbl_Nombre.setText("Nombre");
+        lbl_Nombre.setText("Elemento a Modificar");
+
+        jcb_modificar.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        jcb_modificar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jcb_modificarActionPerformed(evt);
+            }
+        });
+
+        jLabel2.setText("Nombre");
+
+        jLabel3.setText("Tipo");
+
+        txt_nombreModificar.setText("jTextField1");
+
+        txt_tipoModificar.setText("jTextField2");
+
+        jButton3.setText("Modificar");
+        jButton3.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                jButton3MouseClicked(evt);
+            }
+        });
 
         javax.swing.GroupLayout jp_actualizarLayout = new javax.swing.GroupLayout(jp_actualizar);
         jp_actualizar.setLayout(jp_actualizarLayout);
         jp_actualizarLayout.setHorizontalGroup(
             jp_actualizarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jp_actualizarLayout.createSequentialGroup()
-                .addGap(68, 68, 68)
-                .addComponent(lbl_Nombre)
-                .addContainerGap(452, Short.MAX_VALUE))
+                .addGroup(jp_actualizarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jp_actualizarLayout.createSequentialGroup()
+                        .addGap(68, 68, 68)
+                        .addGroup(jp_actualizarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addGroup(jp_actualizarLayout.createSequentialGroup()
+                                .addComponent(lbl_Nombre)
+                                .addGap(25, 25, 25)
+                                .addComponent(jcb_modificar, javax.swing.GroupLayout.PREFERRED_SIZE, 253, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(jp_actualizarLayout.createSequentialGroup()
+                                .addGroup(jp_actualizarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(jLabel2)
+                                    .addComponent(jLabel3))
+                                .addGap(67, 67, 67)
+                                .addGroup(jp_actualizarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                    .addComponent(txt_nombreModificar, javax.swing.GroupLayout.DEFAULT_SIZE, 253, Short.MAX_VALUE)
+                                    .addComponent(txt_tipoModificar)))))
+                    .addGroup(jp_actualizarLayout.createSequentialGroup()
+                        .addGap(202, 202, 202)
+                        .addComponent(jButton3)))
+                .addContainerGap(97, Short.MAX_VALUE))
         );
         jp_actualizarLayout.setVerticalGroup(
             jp_actualizarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jp_actualizarLayout.createSequentialGroup()
-                .addGap(25, 25, 25)
-                .addComponent(lbl_Nombre)
-                .addContainerGap(267, Short.MAX_VALUE))
+                .addGap(22, 22, 22)
+                .addGroup(jp_actualizarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lbl_Nombre)
+                    .addComponent(jcb_modificar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(43, 43, 43)
+                .addGroup(jp_actualizarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel2)
+                    .addComponent(txt_nombreModificar, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(30, 30, 30)
+                .addGroup(jp_actualizarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel3)
+                    .addComponent(txt_tipoModificar, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(49, 49, 49)
+                .addComponent(jButton3)
+                .addContainerGap(54, Short.MAX_VALUE))
         );
 
         jTabbedPane1.addTab("Actualizar", jp_actualizar);
+
+        jcb_eliminar.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+
+        jButton2.setText("Eliminar");
+        jButton2.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                jButton2MouseClicked(evt);
+            }
+        });
 
         javax.swing.GroupLayout jp_eliminarLayout = new javax.swing.GroupLayout(jp_eliminar);
         jp_eliminar.setLayout(jp_eliminarLayout);
         jp_eliminarLayout.setHorizontalGroup(
             jp_eliminarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 566, Short.MAX_VALUE)
+            .addGroup(jp_eliminarLayout.createSequentialGroup()
+                .addGroup(jp_eliminarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jp_eliminarLayout.createSequentialGroup()
+                        .addGap(190, 190, 190)
+                        .addComponent(jcb_eliminar, javax.swing.GroupLayout.PREFERRED_SIZE, 209, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jp_eliminarLayout.createSequentialGroup()
+                        .addGap(227, 227, 227)
+                        .addComponent(jButton2)))
+                .addContainerGap(167, Short.MAX_VALUE))
         );
         jp_eliminarLayout.setVerticalGroup(
             jp_eliminarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 309, Short.MAX_VALUE)
+            .addGroup(jp_eliminarLayout.createSequentialGroup()
+                .addGap(33, 33, 33)
+                .addComponent(jcb_eliminar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(54, 54, 54)
+                .addComponent(jButton2)
+                .addContainerGap(176, Short.MAX_VALUE))
         );
 
         jTabbedPane1.addTab("Eliminar", jp_eliminar);
@@ -161,15 +296,51 @@ public class Principal extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void jButton1MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jButton1MouseClicked
+        //crear objeto 
         String nombre =  txtNombre.getText();
         String tipo = jcb_tipoProducto.getSelectedItem().toString();
         Producto nuevoProducto  = new Producto(nombre,tipo);
-        JOptionPane.showMessageDialog(this, "Producto creado!");
         
+        //agregar al objeto al modelo del combobox 
+        //Nota: cuando se agrega un objeto a un modelo, lo que se muestra en el combobox es el tostring (se hace automaticamente)
+        DefaultComboBoxModel modelo = (DefaultComboBoxModel)jcb_productos.getModel();
+        modelo.addElement(nuevoProducto);
+        JOptionPane.showMessageDialog(this, "Producto creado!");
         System.out.println(nuevoProducto);
        
         
     }//GEN-LAST:event_jButton1MouseClicked
+
+    private void jcb_productosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jcb_productosActionPerformed
+       Producto seleccionado = (Producto)jcb_productos.getSelectedItem();
+       lbl_mostrarNombre.setText(seleccionado.getNombre());
+       lbl_mostrarTipo.setText(seleccionado.getTipo());
+    }//GEN-LAST:event_jcb_productosActionPerformed
+
+    private void jcb_modificarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jcb_modificarActionPerformed
+       Producto seleccionado = (Producto)jcb_modificar.getSelectedItem();
+       //mostrar informacion del producto seleccionado 
+       txt_nombreModificar.setText(seleccionado.getNombre());
+       txt_tipoModificar.setText(seleccionado.getTipo());
+       
+       
+    }//GEN-LAST:event_jcb_modificarActionPerformed
+
+    private void jButton3MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jButton3MouseClicked
+        String nuevoNombre = txt_nombreModificar.getText();
+        String nuevoTipo = txt_tipoModificar.getText();
+        //actualizar atributos del objeto 
+         Producto seleccionado = (Producto)jcb_modificar.getSelectedItem();
+         seleccionado.setNombre(nuevoNombre);
+         seleccionado.setTipo(nuevoTipo);
+         JOptionPane.showMessageDialog(this, "Producto Actualizado!");
+    }//GEN-LAST:event_jButton3MouseClicked
+
+    private void jButton2MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jButton2MouseClicked
+        int pos = jcb_eliminar.getSelectedIndex();
+        jcb_eliminar.removeItemAt(pos);
+        JOptionPane.showMessageDialog(this, "Producto Eliminado!");
+    }//GEN-LAST:event_jButton2MouseClicked
 
     /**
      * @param args the command line arguments
@@ -208,8 +379,15 @@ public class Principal extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton jButton1;
+    private javax.swing.JButton jButton2;
+    private javax.swing.JButton jButton3;
     private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel3;
     private javax.swing.JTabbedPane jTabbedPane1;
+    private javax.swing.JComboBox<String> jcb_eliminar;
+    private javax.swing.JComboBox<String> jcb_modificar;
+    private javax.swing.JComboBox<String> jcb_productos;
     private javax.swing.JComboBox<String> jcb_tipoProducto;
     private javax.swing.JPanel jp_Crear;
     private javax.swing.JPanel jp_actualizar;
@@ -217,6 +395,12 @@ public class Principal extends javax.swing.JFrame {
     private javax.swing.JPanel jp_listar;
     private javax.swing.JLabel lblNombre;
     private javax.swing.JLabel lbl_Nombre;
+    private javax.swing.JLabel lbl_mostrarNombre;
+    private javax.swing.JLabel lbl_mostrarTipo;
+    private javax.swing.JLabel lbl_nombreListar;
+    private javax.swing.JLabel lbl_tipoListar;
     private javax.swing.JTextField txtNombre;
+    private javax.swing.JTextField txt_nombreModificar;
+    private javax.swing.JTextField txt_tipoModificar;
     // End of variables declaration//GEN-END:variables
 }
