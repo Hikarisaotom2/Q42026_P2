@@ -37,12 +37,12 @@ public class Clase_04112026 {
         listaPacientes.add(p1);
         listaPacientes.add(p2);
         
-        
+        remitir(listaPacientes);
         
         
     }
     
-    public static void remitir(ArrayList<Paciente> listaPaciente){
+    public  static void remitir(ArrayList<Paciente> listaPaciente){
         for (int i = 0; i <listaPaciente.size(); i++) {
             Paciente p = listaPaciente.get(i);
             if(p instanceof Femenino){

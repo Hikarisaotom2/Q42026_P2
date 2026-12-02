@@ -43,6 +43,9 @@ public class Usuario {
         this.acceso = acceso;
     }
 
+    public static void ejemploStatico(){
+        System.out.println("");
+    }
     @Override
     public String toString() {
         return "Usuario{" + "nombre=" + nombre + ", apellido=" + apellido + ", acceso=" + acceso + '}';

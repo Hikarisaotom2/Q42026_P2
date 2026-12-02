@@ -4,7 +4,10 @@
  */
 package clase_30112026;
 
+import java.awt.Color;
+import java.awt.Font;
 import javax.swing.DefaultListModel;
+import javax.swing.JColorChooser;
 import javax.swing.JOptionPane;
 
 /**
@@ -57,6 +60,19 @@ public class Principal extends javax.swing.JFrame {
         jPanel3 = new javax.swing.JPanel();
         jPanel4 = new javax.swing.JPanel();
         jPanel5 = new javax.swing.JPanel();
+        lbl_contenido = new javax.swing.JLabel();
+        jLabel6 = new javax.swing.JLabel();
+        jLabel7 = new javax.swing.JLabel();
+        jLabel8 = new javax.swing.JLabel();
+        jLabel9 = new javax.swing.JLabel();
+        btn_seleccionar = new javax.swing.JButton();
+        txt_fuente = new javax.swing.JTextField();
+        txt_tamano = new javax.swing.JTextField();
+        jcb_estilo = new javax.swing.JComboBox<>();
+        btn_fuente = new javax.swing.JButton();
+        btn_tamano = new javax.swing.JButton();
+        jLabel10 = new javax.swing.JLabel();
+        btn_colorBG = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -225,15 +241,114 @@ public class Principal extends javax.swing.JFrame {
 
         jTabbedPane1.addTab("Arbol", jPanel4);
 
+        lbl_contenido.setText("HOLA MUNDO!");
+        lbl_contenido.setOpaque(true);
+
+        jLabel6.setText("Color Letra");
+
+        jLabel7.setText("Fuente");
+
+        jLabel8.setText("Tamano");
+
+        jLabel9.setText("Estilo");
+
+        btn_seleccionar.setText("Seleccionar");
+        btn_seleccionar.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                btn_seleccionarMouseClicked(evt);
+            }
+        });
+
+        jcb_estilo.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Plain", "Negrita", "Italica" }));
+        jcb_estilo.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jcb_estiloActionPerformed(evt);
+            }
+        });
+
+        btn_fuente.setText("Actualizar");
+        btn_fuente.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                btn_fuenteMouseClicked(evt);
+            }
+        });
+
+        btn_tamano.setText("Actualizar");
+        btn_tamano.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                btn_tamanoMouseClicked(evt);
+            }
+        });
+
+        jLabel10.setText("Color BG");
+
+        btn_colorBG.setText("Seleccionar");
+        btn_colorBG.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                btn_colorBGMouseClicked(evt);
+            }
+        });
+
         javax.swing.GroupLayout jPanel5Layout = new javax.swing.GroupLayout(jPanel5);
         jPanel5.setLayout(jPanel5Layout);
         jPanel5Layout.setHorizontalGroup(
             jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 585, Short.MAX_VALUE)
+            .addGroup(jPanel5Layout.createSequentialGroup()
+                .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel5Layout.createSequentialGroup()
+                        .addGap(203, 203, 203)
+                        .addComponent(lbl_contenido))
+                    .addGroup(jPanel5Layout.createSequentialGroup()
+                        .addGap(36, 36, 36)
+                        .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jLabel6)
+                            .addComponent(jLabel7)
+                            .addComponent(jLabel8)
+                            .addComponent(jLabel9))
+                        .addGap(30, 30, 30)
+                        .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(btn_seleccionar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(txt_fuente)
+                            .addComponent(txt_tamano)
+                            .addComponent(jcb_estilo, javax.swing.GroupLayout.PREFERRED_SIZE, 122, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(18, 18, 18)
+                        .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(btn_fuente)
+                            .addComponent(btn_tamano)
+                            .addGroup(jPanel5Layout.createSequentialGroup()
+                                .addComponent(jLabel10)
+                                .addGap(18, 18, 18)
+                                .addComponent(btn_colorBG, javax.swing.GroupLayout.PREFERRED_SIZE, 123, javax.swing.GroupLayout.PREFERRED_SIZE)))))
+                .addContainerGap(122, Short.MAX_VALUE))
         );
         jPanel5Layout.setVerticalGroup(
             jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 374, Short.MAX_VALUE)
+            .addGroup(jPanel5Layout.createSequentialGroup()
+                .addGap(30, 30, 30)
+                .addComponent(lbl_contenido)
+                .addGap(36, 36, 36)
+                .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel5Layout.createSequentialGroup()
+                        .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabel6)
+                            .addComponent(btn_seleccionar)
+                            .addComponent(jLabel10))
+                        .addGap(18, 18, 18)
+                        .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabel7)
+                            .addComponent(txt_fuente, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(btn_fuente))
+                        .addGap(18, 18, 18)
+                        .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabel8)
+                            .addComponent(txt_tamano, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(btn_tamano))
+                        .addGap(25, 25, 25)
+                        .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabel9)
+                            .addComponent(jcb_estilo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addComponent(btn_colorBG, javax.swing.GroupLayout.PREFERRED_SIZE, 23, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(138, Short.MAX_VALUE))
         );
 
         jTabbedPane1.addTab("Fuentes", jPanel5);
@@ -301,6 +416,64 @@ public class Principal extends javax.swing.JFrame {
      }
     }//GEN-LAST:event_btn_eliminarMouseClicked
 
+    private void btn_seleccionarMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btn_seleccionarMouseClicked
+//        JColorChooser color = new JColorChooser();
+        Color colorSeleccionado = JColorChooser.showDialog(this, "Seleccione un color",Color.blue);
+        lbl_contenido.setForeground(colorSeleccionado);
+    }//GEN-LAST:event_btn_seleccionarMouseClicked
+
+    private void btn_colorBGMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btn_colorBGMouseClicked
+         Color colorSeleccionado = JColorChooser.showDialog(this, "Seleccione un color",Color.blue);
+        lbl_contenido.setBackground(colorSeleccionado);
+    }//GEN-LAST:event_btn_colorBGMouseClicked
+
+    private void btn_fuenteMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btn_fuenteMouseClicked
+        Font fuente = lbl_contenido.getFont();
+
+//        String fontName  =  fuente.getFontName();
+        String fontName= txt_fuente.getText();
+        int size = fuente.getSize();
+        int style = fuente.getStyle();
+
+        Font nuevaFuente = new Font(fontName,style,size);
+        
+        lbl_contenido.setFont(nuevaFuente);
+    }//GEN-LAST:event_btn_fuenteMouseClicked
+
+    private void btn_tamanoMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btn_tamanoMouseClicked
+        Font fuente = lbl_contenido.getFont();
+
+        String fontName  =  fuente.getFontName();
+        int size = Integer.parseInt(txt_tamano.getText());
+        int style = fuente.getStyle();
+
+        Font nuevaFuente = new Font(fontName,style,size);
+        
+        lbl_contenido.setFont(nuevaFuente);
+    }//GEN-LAST:event_btn_tamanoMouseClicked
+
+    private void jcb_estiloActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jcb_estiloActionPerformed
+        int pos = jcb_estilo.getSelectedIndex();
+        
+        Font fuente = lbl_contenido.getFont();
+
+        String fontName  =  fuente.getFontName();
+        int size = fuente.getSize();
+        int style;
+
+        if(pos==0){//texto plano
+            style = Font.PLAIN;
+        }else if(pos==1){// negrita 
+            style = Font.BOLD;
+        }else{// italica 
+            style = Font.ITALIC;
+        }
+        
+        Font nuevaFuente = new Font(fontName,style,size);
+        
+        lbl_contenido.setFont(nuevaFuente);
+    }//GEN-LAST:event_jcb_estiloActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -337,13 +510,22 @@ public class Principal extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btn_colorBG;
     private javax.swing.JButton btn_eliminar;
+    private javax.swing.JButton btn_fuente;
+    private javax.swing.JButton btn_seleccionar;
+    private javax.swing.JButton btn_tamano;
     private javax.swing.JButton jButton1;
     private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
+    private javax.swing.JLabel jLabel6;
+    private javax.swing.JLabel jLabel7;
+    private javax.swing.JLabel jLabel8;
+    private javax.swing.JLabel jLabel9;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
@@ -352,10 +534,14 @@ public class Principal extends javax.swing.JFrame {
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JTabbedPane jTabbedPane1;
     private javax.swing.JComboBox<String> jcb_acceso;
+    private javax.swing.JComboBox<String> jcb_estilo;
     private javax.swing.JList<String> jl_usuarios;
+    private javax.swing.JLabel lbl_contenido;
     private javax.swing.JLabel lbl_nombre;
     private javax.swing.JLabel lbl_pos;
     private javax.swing.JTextField txt_apellido;
+    private javax.swing.JTextField txt_fuente;
     private javax.swing.JTextField txt_nombre;
+    private javax.swing.JTextField txt_tamano;
     // End of variables declaration//GEN-END:variables
 }
