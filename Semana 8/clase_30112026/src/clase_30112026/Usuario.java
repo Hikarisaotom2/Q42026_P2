@@ -48,7 +48,7 @@ public class Usuario {
     }
     @Override
     public String toString() {
-        return "Usuario{" + "nombre=" + nombre + ", apellido=" + apellido + ", acceso=" + acceso + '}';
+        return nombre ;
     }
     
     

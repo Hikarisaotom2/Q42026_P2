@@ -9,6 +9,7 @@ import java.awt.Font;
 import javax.swing.DefaultListModel;
 import javax.swing.JColorChooser;
 import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
 
 /**
  *
@@ -29,6 +30,15 @@ public class Principal extends javax.swing.JFrame {
         // asignamos el nuevo modelo a la lista 
         
         jl_usuarios.setModel(modeloLista);
+        
+        
+        //Creamos el nuevo modelo de la tabla 
+        DefaultTableModel modeloTabla = new DefaultTableModel();
+        modeloTabla.addColumn("Nombre");
+        modeloTabla.addColumn("Apellido");
+        modeloTabla.addColumn("Acceso");
+        
+        jt_usuarios.setModel(modeloTabla);
     }
 
     /**
@@ -57,7 +67,6 @@ public class Principal extends javax.swing.JFrame {
         btn_eliminar = new javax.swing.JButton();
         lbl_pos = new javax.swing.JLabel();
         lbl_nombre = new javax.swing.JLabel();
-        jPanel3 = new javax.swing.JPanel();
         jPanel4 = new javax.swing.JPanel();
         jPanel5 = new javax.swing.JPanel();
         lbl_contenido = new javax.swing.JLabel();
@@ -73,6 +82,26 @@ public class Principal extends javax.swing.JFrame {
         btn_tamano = new javax.swing.JButton();
         jLabel10 = new javax.swing.JLabel();
         btn_colorBG = new javax.swing.JButton();
+        jPanel3 = new javax.swing.JPanel();
+        jScrollPane2 = new javax.swing.JScrollPane();
+        jt_usuarios = new javax.swing.JTable();
+        jLabel11 = new javax.swing.JLabel();
+        lbl_fila = new javax.swing.JLabel();
+        jLabel12 = new javax.swing.JLabel();
+        lbl_columna = new javax.swing.JLabel();
+        jLabel13 = new javax.swing.JLabel();
+        jLabel14 = new javax.swing.JLabel();
+        jLabel15 = new javax.swing.JLabel();
+        lbl_nombreTabla = new javax.swing.JLabel();
+        lbl_apellidoTabla = new javax.swing.JLabel();
+        jButton2 = new javax.swing.JButton();
+        lbl_accesoTabla = new javax.swing.JLabel();
+        jMenuBar1 = new javax.swing.JMenuBar();
+        jm_opciones = new javax.swing.JMenu();
+        jMenu1 = new javax.swing.JMenu();
+        jMenuItem1 = new javax.swing.JMenuItem();
+        jMenuItem2 = new javax.swing.JMenuItem();
+        jMenuItem3 = new javax.swing.JMenuItem();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -112,7 +141,7 @@ public class Principal extends javax.swing.JFrame {
                             .addComponent(jcb_acceso, 0, 209, Short.MAX_VALUE)
                             .addComponent(txt_apellido)
                             .addComponent(txt_nombre))))
-                .addContainerGap(272, Short.MAX_VALUE))
+                .addContainerGap(353, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -132,9 +161,9 @@ public class Principal extends javax.swing.JFrame {
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel3)
                     .addComponent(jcb_acceso, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 131, Short.MAX_VALUE)
+                .addGap(49, 49, 49)
                 .addComponent(jButton1)
-                .addGap(77, 77, 77))
+                .addContainerGap(186, Short.MAX_VALUE))
         );
 
         jTabbedPane1.addTab("Crear", jPanel1);
@@ -210,33 +239,20 @@ public class Principal extends javax.swing.JFrame {
                             .addComponent(lbl_nombre))
                         .addGap(26, 26, 26)
                         .addComponent(btn_eliminar)))
-                .addContainerGap(50, Short.MAX_VALUE))
+                .addContainerGap(77, Short.MAX_VALUE))
         );
 
         jTabbedPane1.addTab("Lista", jPanel2);
-
-        javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
-        jPanel3.setLayout(jPanel3Layout);
-        jPanel3Layout.setHorizontalGroup(
-            jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 585, Short.MAX_VALUE)
-        );
-        jPanel3Layout.setVerticalGroup(
-            jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 374, Short.MAX_VALUE)
-        );
-
-        jTabbedPane1.addTab("Tabla", jPanel3);
 
         javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);
         jPanel4.setLayout(jPanel4Layout);
         jPanel4Layout.setHorizontalGroup(
             jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 585, Short.MAX_VALUE)
+            .addGap(0, 666, Short.MAX_VALUE)
         );
         jPanel4Layout.setVerticalGroup(
             jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 374, Short.MAX_VALUE)
+            .addGap(0, 401, Short.MAX_VALUE)
         );
 
         jTabbedPane1.addTab("Arbol", jPanel4);
@@ -319,7 +335,7 @@ public class Principal extends javax.swing.JFrame {
                                 .addComponent(jLabel10)
                                 .addGap(18, 18, 18)
                                 .addComponent(btn_colorBG, javax.swing.GroupLayout.PREFERRED_SIZE, 123, javax.swing.GroupLayout.PREFERRED_SIZE)))))
-                .addContainerGap(122, Short.MAX_VALUE))
+                .addContainerGap(203, Short.MAX_VALUE))
         );
         jPanel5Layout.setVerticalGroup(
             jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -348,10 +364,138 @@ public class Principal extends javax.swing.JFrame {
                             .addComponent(jLabel9)
                             .addComponent(jcb_estilo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
                     .addComponent(btn_colorBG, javax.swing.GroupLayout.PREFERRED_SIZE, 23, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(138, Short.MAX_VALUE))
+                .addContainerGap(165, Short.MAX_VALUE))
         );
 
         jTabbedPane1.addTab("Fuentes", jPanel5);
+
+        jt_usuarios.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
+            },
+            new String [] {
+                "Title 1", "Title 2", "Title 3", "Title 4"
+            }
+        ));
+        jt_usuarios.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                jt_usuariosMouseClicked(evt);
+            }
+        });
+        jScrollPane2.setViewportView(jt_usuarios);
+
+        jLabel11.setText("Fila");
+
+        lbl_fila.setText("jLabel12");
+
+        jLabel12.setText("Columna");
+
+        lbl_columna.setText("jLabel13");
+
+        jLabel13.setText("Nombre");
+
+        jLabel14.setText("Apellido");
+
+        jLabel15.setText("Acceso");
+
+        lbl_nombreTabla.setText("jLabel16");
+
+        lbl_apellidoTabla.setText("jLabel16");
+
+        jButton2.setText("Eliminar");
+        jButton2.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                jButton2MouseClicked(evt);
+            }
+        });
+
+        lbl_accesoTabla.setText("jLabel16");
+
+        javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
+        jPanel3.setLayout(jPanel3Layout);
+        jPanel3Layout.setHorizontalGroup(
+            jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel3Layout.createSequentialGroup()
+                .addGap(30, 30, 30)
+                .addComponent(jLabel11)
+                .addGap(18, 18, 18)
+                .addComponent(lbl_fila)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jLabel12)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(lbl_columna)
+                .addGap(37, 37, 37)
+                .addComponent(jLabel13)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(lbl_nombreTabla)
+                .addGap(30, 30, 30)
+                .addComponent(jLabel14)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(lbl_apellidoTabla)
+                .addGap(18, 18, 18)
+                .addComponent(jLabel15)
+                .addGap(18, 18, 18)
+                .addComponent(lbl_accesoTabla)
+                .addGap(0, 27, Short.MAX_VALUE))
+            .addGroup(jPanel3Layout.createSequentialGroup()
+                .addGap(16, 16, 16)
+                .addComponent(jScrollPane2)
+                .addContainerGap())
+            .addGroup(jPanel3Layout.createSequentialGroup()
+                .addGap(261, 261, 261)
+                .addComponent(jButton2)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+        jPanel3Layout.setVerticalGroup(
+            jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel3Layout.createSequentialGroup()
+                .addGap(37, 37, 37)
+                .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 262, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel11)
+                    .addComponent(lbl_fila)
+                    .addComponent(jLabel12)
+                    .addComponent(lbl_columna)
+                    .addComponent(jLabel13)
+                    .addComponent(jLabel14)
+                    .addComponent(jLabel15)
+                    .addComponent(lbl_nombreTabla)
+                    .addComponent(lbl_apellidoTabla)
+                    .addComponent(lbl_accesoTabla))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 38, Short.MAX_VALUE)
+                .addComponent(jButton2)
+                .addContainerGap())
+        );
+
+        jTabbedPane1.addTab("Tabla", jPanel3);
+
+        jm_opciones.setText("Opciones");
+
+        jMenu1.setText("Guardar como");
+
+        jMenuItem1.setText("PDF");
+        jMenu1.add(jMenuItem1);
+
+        jMenuItem2.setText("TXT");
+        jMenuItem2.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jMenuItem2ActionPerformed(evt);
+            }
+        });
+        jMenu1.add(jMenuItem2);
+
+        jm_opciones.add(jMenu1);
+
+        jMenuItem3.setText("Limpiar");
+        jm_opciones.add(jMenuItem3);
+
+        jMenuBar1.add(jm_opciones);
+
+        setJMenuBar(jMenuBar1);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -359,15 +503,15 @@ public class Principal extends javax.swing.JFrame {
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jTabbedPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 585, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(36, Short.MAX_VALUE))
+                .addComponent(jTabbedPane1)
+                .addContainerGap())
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jTabbedPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 409, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(60, Short.MAX_VALUE))
+                .addComponent(jTabbedPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 436, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         pack();
@@ -384,6 +528,13 @@ public class Principal extends javax.swing.JFrame {
      // podemos hacer casteo sin miedo por que sabemos que el modelo es defultlist model ya que en el constructor hicimos ese cambio
     DefaultListModel modeloLista = (DefaultListModel) jl_usuarios.getModel();
     modeloLista.addElement(nuevoUser);
+    
+    // Agregar a la tabla 
+    DefaultTableModel modeloTabla = (DefaultTableModel)jt_usuarios.getModel();
+    Object [] datosFila = {nuevoUser,apellido,acceso};
+    modeloTabla.addRow(datosFila);
+    
+    
     JOptionPane.showMessageDialog(this, "Elemento creado exitosamente! ");
     }//GEN-LAST:event_jButton1MouseClicked
 
@@ -474,6 +625,44 @@ public class Principal extends javax.swing.JFrame {
         lbl_contenido.setFont(nuevaFuente);
     }//GEN-LAST:event_jcb_estiloActionPerformed
 
+    private void jt_usuariosMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jt_usuariosMouseClicked
+        System.out.println("Click en tabla");
+        // Fila y columna seleccionada 
+        int fila = jt_usuarios.getSelectedRow();
+        
+        int col = jt_usuarios.getSelectedColumn();
+        lbl_fila.setText(""+fila);
+        lbl_columna.setText(""+col);
+        
+        // acceder al objeto que guardamos en la col 0 de la fila 
+        DefaultTableModel modeloTabla = (DefaultTableModel)jt_usuarios.getModel();
+        
+        if(fila!=-1 && col!=-1){
+            Usuario usuarioSeleccionado =  (Usuario)modeloTabla.getValueAt(fila, 0);
+            lbl_nombreTabla.setText(usuarioSeleccionado.getNombre());
+            lbl_apellidoTabla.setText(usuarioSeleccionado.getApellido());
+            lbl_accesoTabla.setText(usuarioSeleccionado.getAcceso()+"");
+        }
+                
+        
+    }//GEN-LAST:event_jt_usuariosMouseClicked
+
+    private void jButton2MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jButton2MouseClicked
+        DefaultTableModel modeloTabla = (DefaultTableModel)jt_usuarios.getModel();
+        int fila = jt_usuarios.getSelectedRow();
+        if(fila!=-1){
+            modeloTabla.removeRow(fila);    
+            JOptionPane.showMessageDialog(this, "Fila eliminada :)");
+        }else{
+            JOptionPane.showMessageDialog(this, fila+ "No hay nada seleccionado :)");
+        }
+        
+    }//GEN-LAST:event_jButton2MouseClicked
+
+    private void jMenuItem2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem2ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jMenuItem2ActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -516,8 +705,14 @@ public class Principal extends javax.swing.JFrame {
     private javax.swing.JButton btn_seleccionar;
     private javax.swing.JButton btn_tamano;
     private javax.swing.JButton jButton1;
+    private javax.swing.JButton jButton2;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
+    private javax.swing.JLabel jLabel11;
+    private javax.swing.JLabel jLabel12;
+    private javax.swing.JLabel jLabel13;
+    private javax.swing.JLabel jLabel14;
+    private javax.swing.JLabel jLabel15;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
@@ -526,18 +721,31 @@ public class Principal extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel7;
     private javax.swing.JLabel jLabel8;
     private javax.swing.JLabel jLabel9;
+    private javax.swing.JMenu jMenu1;
+    private javax.swing.JMenuBar jMenuBar1;
+    private javax.swing.JMenuItem jMenuItem1;
+    private javax.swing.JMenuItem jMenuItem2;
+    private javax.swing.JMenuItem jMenuItem3;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
     private javax.swing.JPanel jPanel4;
     private javax.swing.JPanel jPanel5;
     private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JTabbedPane jTabbedPane1;
     private javax.swing.JComboBox<String> jcb_acceso;
     private javax.swing.JComboBox<String> jcb_estilo;
     private javax.swing.JList<String> jl_usuarios;
+    private javax.swing.JMenu jm_opciones;
+    private javax.swing.JTable jt_usuarios;
+    private javax.swing.JLabel lbl_accesoTabla;
+    private javax.swing.JLabel lbl_apellidoTabla;
+    private javax.swing.JLabel lbl_columna;
     private javax.swing.JLabel lbl_contenido;
+    private javax.swing.JLabel lbl_fila;
     private javax.swing.JLabel lbl_nombre;
+    private javax.swing.JLabel lbl_nombreTabla;
     private javax.swing.JLabel lbl_pos;
     private javax.swing.JTextField txt_apellido;
     private javax.swing.JTextField txt_fuente;
