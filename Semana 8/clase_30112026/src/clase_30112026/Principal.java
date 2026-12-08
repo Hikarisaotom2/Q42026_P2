@@ -41,12 +41,23 @@ public class Principal extends javax.swing.JFrame {
         modeloTabla.addColumn("Acceso");
 
         jt_usuarios.setModel(modeloTabla);
-        
+
         //Crear modelo del arbol. 
         // crear una raiz para el arbol
         DefaultMutableTreeNode raiz = new DefaultMutableTreeNode("Usuarios");
-       DefaultTreeModel modeloArbol = new DefaultTreeModel(raiz);
-       jt_arbolUsuarios.setModel(modeloArbol);
+
+        //Crear nodos hijos de la raiz 
+        DefaultMutableTreeNode nodoAdministradores = new DefaultMutableTreeNode("Administradores");
+        DefaultMutableTreeNode nodoUsuariosRegulares = new DefaultMutableTreeNode("UsuariosRegulares");
+
+        // Asignar nodos a la raiz 
+        // []
+        raiz.add(nodoAdministradores); // [nodoAdministradores] 
+        raiz.add(nodoUsuariosRegulares); //[nodoAdministradores, nodoUsuariosRegulares]
+
+        DefaultTreeModel modeloArbol = new DefaultTreeModel(raiz);
+        jt_arbolUsuarios.setModel(modeloArbol);
+
     }
 
     /**
@@ -83,6 +94,16 @@ public class Principal extends javax.swing.JFrame {
         jPanel4 = new javax.swing.JPanel();
         jScrollPane3 = new javax.swing.JScrollPane();
         jt_arbolUsuarios = new javax.swing.JTree();
+        jLabel16 = new javax.swing.JLabel();
+        jLabel17 = new javax.swing.JLabel();
+        lbl_nombreArbol = new javax.swing.JLabel();
+        jLabel19 = new javax.swing.JLabel();
+        lbl_apellidoArbol = new javax.swing.JLabel();
+        jLabel21 = new javax.swing.JLabel();
+        lbl_accesoArbol = new javax.swing.JLabel();
+        jButton4 = new javax.swing.JButton();
+        jLabel18 = new javax.swing.JLabel();
+        lbl_tipoNodo = new javax.swing.JLabel();
         jPanel5 = new javax.swing.JPanel();
         lbl_contenido = new javax.swing.JLabel();
         jLabel6 = new javax.swing.JLabel();
@@ -200,7 +221,7 @@ public class Principal extends javax.swing.JFrame {
                             .addComponent(jcb_acceso, 0, 209, Short.MAX_VALUE)
                             .addComponent(txt_apellido)
                             .addComponent(txt_nombre))))
-                .addContainerGap(353, Short.MAX_VALUE))
+                .addContainerGap(356, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -303,23 +324,93 @@ public class Principal extends javax.swing.JFrame {
 
         jTabbedPane1.addTab("Lista", jPanel2);
 
+        jt_arbolUsuarios.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                jt_arbolUsuariosMouseClicked(evt);
+            }
+        });
         jScrollPane3.setViewportView(jt_arbolUsuarios);
+
+        jLabel16.setText("Informacion del nodo");
+
+        jLabel17.setText("Nombre");
+
+        lbl_nombreArbol.setText("jLabel18");
+
+        jLabel19.setText("Apellido");
+
+        lbl_apellidoArbol.setText("jLabel20");
+
+        jLabel21.setText("Acceso");
+
+        lbl_accesoArbol.setText("jLabel22");
+
+        jButton4.setText("Eliminar");
+
+        jLabel18.setText("Tipo de nodo");
+
+        lbl_tipoNodo.setText("jLabel20");
 
         javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);
         jPanel4.setLayout(jPanel4Layout);
         jPanel4Layout.setHorizontalGroup(
             jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel4Layout.createSequentialGroup()
-                .addGap(40, 40, 40)
-                .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, 461, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(165, Short.MAX_VALUE))
+                .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel4Layout.createSequentialGroup()
+                        .addGap(40, 40, 40)
+                        .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, 461, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPanel4Layout.createSequentialGroup()
+                                .addGap(18, 18, 18)
+                                .addComponent(jLabel16))
+                            .addGroup(jPanel4Layout.createSequentialGroup()
+                                .addGap(57, 57, 57)
+                                .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(lbl_nombreArbol)
+                                    .addComponent(jLabel17)
+                                    .addComponent(jLabel19)
+                                    .addComponent(lbl_apellidoArbol)
+                                    .addComponent(jLabel21)
+                                    .addComponent(lbl_accesoArbol)))))
+                    .addGroup(jPanel4Layout.createSequentialGroup()
+                        .addGap(255, 255, 255)
+                        .addComponent(jButton4)
+                        .addGap(74, 74, 74)
+                        .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(lbl_tipoNodo)
+                            .addComponent(jLabel18))))
+                .addContainerGap(28, Short.MAX_VALUE))
         );
         jPanel4Layout.setVerticalGroup(
             jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel4Layout.createSequentialGroup()
-                .addGap(20, 20, 20)
-                .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, 249, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(132, Short.MAX_VALUE))
+                .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel4Layout.createSequentialGroup()
+                        .addGap(20, 20, 20)
+                        .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, 249, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel4Layout.createSequentialGroup()
+                        .addGap(37, 37, 37)
+                        .addComponent(jLabel16)
+                        .addGap(18, 18, 18)
+                        .addComponent(jLabel17)
+                        .addGap(18, 18, 18)
+                        .addComponent(lbl_nombreArbol)
+                        .addGap(18, 18, 18)
+                        .addComponent(jLabel19)
+                        .addGap(18, 18, 18)
+                        .addComponent(lbl_apellidoArbol)
+                        .addGap(18, 18, 18)
+                        .addComponent(jLabel21)
+                        .addGap(18, 18, 18)
+                        .addComponent(lbl_accesoArbol)))
+                .addGap(44, 44, 44)
+                .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jButton4)
+                    .addComponent(jLabel18))
+                .addGap(18, 18, 18)
+                .addComponent(lbl_tipoNodo)
+                .addContainerGap(30, Short.MAX_VALUE))
         );
 
         jTabbedPane1.addTab("Arbol", jPanel4);
@@ -402,7 +493,7 @@ public class Principal extends javax.swing.JFrame {
                                 .addComponent(jLabel10)
                                 .addGap(18, 18, 18)
                                 .addComponent(btn_colorBG, javax.swing.GroupLayout.PREFERRED_SIZE, 123, javax.swing.GroupLayout.PREFERRED_SIZE)))))
-                .addContainerGap(203, Short.MAX_VALUE))
+                .addContainerGap(206, Short.MAX_VALUE))
         );
         jPanel5Layout.setVerticalGroup(
             jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -506,7 +597,7 @@ public class Principal extends javax.swing.JFrame {
                 .addComponent(jLabel15)
                 .addGap(18, 18, 18)
                 .addComponent(lbl_accesoTabla)
-                .addGap(0, 27, Short.MAX_VALUE))
+                .addGap(0, 30, Short.MAX_VALUE))
             .addGroup(jPanel3Layout.createSequentialGroup()
                 .addGap(16, 16, 16)
                 .addComponent(jScrollPane2)
@@ -613,6 +704,30 @@ public class Principal extends javax.swing.JFrame {
         DefaultTableModel modeloTabla = (DefaultTableModel) jt_usuarios.getModel();
         Object[] datosFila = {nuevoUser, apellido, acceso};
         modeloTabla.addRow(datosFila);
+
+        // Agregar Al arbol 
+        // Nodo admin - > 0 
+        // nodo usuarioRegulares - > 1 
+        DefaultTreeModel modeloArbol = (DefaultTreeModel) jt_arbolUsuarios.getModel();
+        DefaultMutableTreeNode raiz = (DefaultMutableTreeNode) modeloArbol.getRoot();
+        if (acceso == 0) {// admin
+            DefaultMutableTreeNode nodoAdmin = (DefaultMutableTreeNode) raiz.getChildAt(0);
+
+            // crear nodo del usuario 
+            DefaultMutableTreeNode nodoUsuario = new DefaultMutableTreeNode(nuevoUser);
+            // agregar el nodo como hijo 
+            nodoAdmin.add(nodoUsuario);
+
+        } else { // usuario regular 
+            DefaultMutableTreeNode nodoUsuarioRegulares = (DefaultMutableTreeNode) raiz.getChildAt(1);
+            // crear nodo del usuario 
+            DefaultMutableTreeNode nodoUsuario = new DefaultMutableTreeNode(nuevoUser);
+            // agregar el nodo como hijo 
+            nodoUsuarioRegulares.add(nodoUsuario);
+        }
+
+        // llamos al reload para forzar que la vista del arbol se actualice y muestre la informacion mas reciente 
+        modeloArbol.reload();
 
         JOptionPane.showMessageDialog(this, "Elemento creado exitosamente! ");
     }//GEN-LAST:event_jButton1MouseClicked
@@ -771,6 +886,27 @@ public class Principal extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_jMenuItem3ActionPerformed
 
+    private void jt_arbolUsuariosMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jt_arbolUsuariosMouseClicked
+//        
+        System.out.println(jt_arbolUsuarios.getSelectionPath());
+        if (jt_arbolUsuarios.getSelectionPath() != null) {
+            DefaultMutableTreeNode nodoSeleccionado = (DefaultMutableTreeNode) jt_arbolUsuarios.getSelectionPath().getLastPathComponent();
+            System.out.println("NODO " + nodoSeleccionado);
+            if (nodoSeleccionado.isRoot()) {
+                lbl_tipoNodo.setText("Raiz");
+            } else if (nodoSeleccionado.isLeaf()) {
+                lbl_tipoNodo.setText("Hoja");
+            } else {
+                lbl_tipoNodo.setText("Nodo");
+            }
+            //            nodoSeleccionado.getChildCount()
+            //nodoSeleccionado.getParent()
+
+        } else {
+            System.out.println("No hay nada seleccionado!");
+        }
+    }//GEN-LAST:event_jt_arbolUsuariosMouseClicked
+
     /**
      * @param args the command line arguments
      */
@@ -815,6 +951,7 @@ public class Principal extends javax.swing.JFrame {
     private javax.swing.JButton jButton1;
     private javax.swing.JButton jButton2;
     private javax.swing.JButton jButton3;
+    private javax.swing.JButton jButton4;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel11;
@@ -822,7 +959,12 @@ public class Principal extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel13;
     private javax.swing.JLabel jLabel14;
     private javax.swing.JLabel jLabel15;
+    private javax.swing.JLabel jLabel16;
+    private javax.swing.JLabel jLabel17;
+    private javax.swing.JLabel jLabel18;
+    private javax.swing.JLabel jLabel19;
     private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel21;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
@@ -853,15 +995,19 @@ public class Principal extends javax.swing.JFrame {
     private javax.swing.JPopupMenu jpm_opciones;
     private javax.swing.JTree jt_arbolUsuarios;
     private javax.swing.JTable jt_usuarios;
+    private javax.swing.JLabel lbl_accesoArbol;
     private javax.swing.JLabel lbl_accesoTabla;
+    private javax.swing.JLabel lbl_apellidoArbol;
     private javax.swing.JLabel lbl_apellidoTabla;
     private javax.swing.JLabel lbl_columna;
     private javax.swing.JLabel lbl_contenido;
     private javax.swing.JLabel lbl_fila;
     private javax.swing.JLabel lbl_labelDialog;
     private javax.swing.JLabel lbl_nombre;
+    private javax.swing.JLabel lbl_nombreArbol;
     private javax.swing.JLabel lbl_nombreTabla;
     private javax.swing.JLabel lbl_pos;
+    private javax.swing.JLabel lbl_tipoNodo;
     private javax.swing.JMenuItem mi_abrir;
     private javax.swing.JTextField txt_apellido;
     private javax.swing.JTextField txt_fuente;
