@@ -6,10 +6,13 @@ package clase_30112026;
 
 import java.awt.Color;
 import java.awt.Font;
+import java.awt.event.MouseEvent;
 import javax.swing.DefaultListModel;
 import javax.swing.JColorChooser;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
+import javax.swing.tree.DefaultMutableTreeNode;
+import javax.swing.tree.DefaultTreeModel;
 
 /**
  *
@@ -24,21 +27,26 @@ public class Principal extends javax.swing.JFrame {
         // no hay elementos creados 
         initComponents(); // crear elementos 
         // ya tenemos elementos creados 
-        
+
         // creamos un nuevo modelo que trabaja con objetos. 
         DefaultListModel modeloLista = new DefaultListModel();
         // asignamos el nuevo modelo a la lista 
-        
+
         jl_usuarios.setModel(modeloLista);
-        
-        
+
         //Creamos el nuevo modelo de la tabla 
         DefaultTableModel modeloTabla = new DefaultTableModel();
         modeloTabla.addColumn("Nombre");
         modeloTabla.addColumn("Apellido");
         modeloTabla.addColumn("Acceso");
-        
+
         jt_usuarios.setModel(modeloTabla);
+        
+        //Crear modelo del arbol. 
+        // crear una raiz para el arbol
+        DefaultMutableTreeNode raiz = new DefaultMutableTreeNode("Usuarios");
+       DefaultTreeModel modeloArbol = new DefaultTreeModel(raiz);
+       jt_arbolUsuarios.setModel(modeloArbol);
     }
 
     /**
@@ -50,6 +58,11 @@ public class Principal extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        jd_pantallaSecundaria = new javax.swing.JDialog();
+        lbl_labelDialog = new javax.swing.JLabel();
+        jButton3 = new javax.swing.JButton();
+        jpm_opciones = new javax.swing.JPopupMenu();
+        mi_abrir = new javax.swing.JMenuItem();
         jTabbedPane1 = new javax.swing.JTabbedPane();
         jPanel1 = new javax.swing.JPanel();
         jButton1 = new javax.swing.JButton();
@@ -68,6 +81,8 @@ public class Principal extends javax.swing.JFrame {
         lbl_pos = new javax.swing.JLabel();
         lbl_nombre = new javax.swing.JLabel();
         jPanel4 = new javax.swing.JPanel();
+        jScrollPane3 = new javax.swing.JScrollPane();
+        jt_arbolUsuarios = new javax.swing.JTree();
         jPanel5 = new javax.swing.JPanel();
         lbl_contenido = new javax.swing.JLabel();
         jLabel6 = new javax.swing.JLabel();
@@ -102,8 +117,52 @@ public class Principal extends javax.swing.JFrame {
         jMenuItem1 = new javax.swing.JMenuItem();
         jMenuItem2 = new javax.swing.JMenuItem();
         jMenuItem3 = new javax.swing.JMenuItem();
+        jMenuItem4 = new javax.swing.JMenuItem();
+
+        lbl_labelDialog.setText("jLabel16");
+
+        jButton3.setText("Limpiar");
+        jButton3.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                jButton3MouseClicked(evt);
+            }
+        });
+
+        javax.swing.GroupLayout jd_pantallaSecundariaLayout = new javax.swing.GroupLayout(jd_pantallaSecundaria.getContentPane());
+        jd_pantallaSecundaria.getContentPane().setLayout(jd_pantallaSecundariaLayout);
+        jd_pantallaSecundariaLayout.setHorizontalGroup(
+            jd_pantallaSecundariaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jd_pantallaSecundariaLayout.createSequentialGroup()
+                .addGroup(jd_pantallaSecundariaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jd_pantallaSecundariaLayout.createSequentialGroup()
+                        .addGap(164, 164, 164)
+                        .addComponent(lbl_labelDialog))
+                    .addGroup(jd_pantallaSecundariaLayout.createSequentialGroup()
+                        .addGap(125, 125, 125)
+                        .addComponent(jButton3)))
+                .addContainerGap(187, Short.MAX_VALUE))
+        );
+        jd_pantallaSecundariaLayout.setVerticalGroup(
+            jd_pantallaSecundariaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jd_pantallaSecundariaLayout.createSequentialGroup()
+                .addGap(56, 56, 56)
+                .addComponent(lbl_labelDialog)
+                .addGap(70, 70, 70)
+                .addComponent(jButton3)
+                .addContainerGap(134, Short.MAX_VALUE))
+        );
+
+        mi_abrir.setMnemonic('A');
+        mi_abrir.setText("Abrir");
+        jpm_opciones.add(mi_abrir);
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+
+        jPanel1.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                jPanel1MouseClicked(evt);
+            }
+        });
 
         jButton1.setText("Crear");
         jButton1.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -244,15 +303,23 @@ public class Principal extends javax.swing.JFrame {
 
         jTabbedPane1.addTab("Lista", jPanel2);
 
+        jScrollPane3.setViewportView(jt_arbolUsuarios);
+
         javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);
         jPanel4.setLayout(jPanel4Layout);
         jPanel4Layout.setHorizontalGroup(
             jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 666, Short.MAX_VALUE)
+            .addGroup(jPanel4Layout.createSequentialGroup()
+                .addGap(40, 40, 40)
+                .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, 461, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(165, Short.MAX_VALUE))
         );
         jPanel4Layout.setVerticalGroup(
             jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 401, Short.MAX_VALUE)
+            .addGroup(jPanel4Layout.createSequentialGroup()
+                .addGap(20, 20, 20)
+                .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, 249, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(132, Short.MAX_VALUE))
         );
 
         jTabbedPane1.addTab("Arbol", jPanel4);
@@ -491,7 +558,20 @@ public class Principal extends javax.swing.JFrame {
         jm_opciones.add(jMenu1);
 
         jMenuItem3.setText("Limpiar");
+        jMenuItem3.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jMenuItem3ActionPerformed(evt);
+            }
+        });
         jm_opciones.add(jMenuItem3);
+
+        jMenuItem4.setText("Abrir Dialog");
+        jMenuItem4.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jMenuItem4ActionPerformed(evt);
+            }
+        });
+        jm_opciones.add(jMenuItem4);
 
         jMenuBar1.add(jm_opciones);
 
@@ -518,63 +598,61 @@ public class Principal extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void jButton1MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jButton1MouseClicked
-     String nombre = txt_nombre.getText();
-     String apellido = txt_apellido.getText();
-     int acceso = jcb_acceso.getSelectedIndex();
-     
-     Usuario nuevoUser = new Usuario(nombre,apellido,acceso);
-     
-     // modelo de la lista 
-     // podemos hacer casteo sin miedo por que sabemos que el modelo es defultlist model ya que en el constructor hicimos ese cambio
-    DefaultListModel modeloLista = (DefaultListModel) jl_usuarios.getModel();
-    modeloLista.addElement(nuevoUser);
-    
-    // Agregar a la tabla 
-    DefaultTableModel modeloTabla = (DefaultTableModel)jt_usuarios.getModel();
-    Object [] datosFila = {nuevoUser,apellido,acceso};
-    modeloTabla.addRow(datosFila);
-    
-    
-    JOptionPane.showMessageDialog(this, "Elemento creado exitosamente! ");
+        String nombre = txt_nombre.getText();
+        String apellido = txt_apellido.getText();
+        int acceso = jcb_acceso.getSelectedIndex();
+
+        Usuario nuevoUser = new Usuario(nombre, apellido, acceso);
+
+        // modelo de la lista 
+        // podemos hacer casteo sin miedo por que sabemos que el modelo es defultlist model ya que en el constructor hicimos ese cambio
+        DefaultListModel modeloLista = (DefaultListModel) jl_usuarios.getModel();
+        modeloLista.addElement(nuevoUser);
+
+        // Agregar a la tabla 
+        DefaultTableModel modeloTabla = (DefaultTableModel) jt_usuarios.getModel();
+        Object[] datosFila = {nuevoUser, apellido, acceso};
+        modeloTabla.addRow(datosFila);
+
+        JOptionPane.showMessageDialog(this, "Elemento creado exitosamente! ");
     }//GEN-LAST:event_jButton1MouseClicked
 
     private void jl_usuariosMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jl_usuariosMouseClicked
-     int pos = jl_usuarios.getSelectedIndex();
-     // si no hay nada en la lista o no hay nada seleccionado, el metodo regresa -1
-     if(pos <0){
-         lbl_pos.setText("No hay nada seleccionado");
-     }else{
-      lbl_pos.setText(""+pos); 
-      DefaultListModel modeloLista = (DefaultListModel) jl_usuarios.getModel();
-      // Podemos hacer el casteo directo por que es el unico tipo de objeto en la lista
-      Usuario usuarioSeleccionado = (Usuario)modeloLista.getElementAt(pos);
-      lbl_nombre.setText(usuarioSeleccionado.getNombre());
-     }
-     
-     
-     
+        int pos = jl_usuarios.getSelectedIndex();
+        // si no hay nada en la lista o no hay nada seleccionado, el metodo regresa -1
+        if (pos < 0) {
+            lbl_pos.setText("No hay nada seleccionado");
+        } else {
+            lbl_pos.setText("" + pos);
+            DefaultListModel modeloLista = (DefaultListModel) jl_usuarios.getModel();
+            // Podemos hacer el casteo directo por que es el unico tipo de objeto en la lista
+            Usuario usuarioSeleccionado = (Usuario) modeloLista.getElementAt(pos);
+            lbl_nombre.setText(usuarioSeleccionado.getNombre());
+        }
+
+
     }//GEN-LAST:event_jl_usuariosMouseClicked
 
     private void btn_eliminarMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btn_eliminarMouseClicked
-    int pos = jl_usuarios.getSelectedIndex();
-     
-     if(pos <0){
-        JOptionPane.showMessageDialog(this, "No hay ningun elemento seleccionado! ");
-     }else{
-      DefaultListModel modeloLista = (DefaultListModel) jl_usuarios.getModel();
-       modeloLista.remove(pos);
-       JOptionPane.showMessageDialog(this, "Elemento eliminado con exito!! ");
-     }
+        int pos = jl_usuarios.getSelectedIndex();
+
+        if (pos < 0) {
+            JOptionPane.showMessageDialog(this, "No hay ningun elemento seleccionado! ");
+        } else {
+            DefaultListModel modeloLista = (DefaultListModel) jl_usuarios.getModel();
+            modeloLista.remove(pos);
+            JOptionPane.showMessageDialog(this, "Elemento eliminado con exito!! ");
+        }
     }//GEN-LAST:event_btn_eliminarMouseClicked
 
     private void btn_seleccionarMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btn_seleccionarMouseClicked
 //        JColorChooser color = new JColorChooser();
-        Color colorSeleccionado = JColorChooser.showDialog(this, "Seleccione un color",Color.blue);
+        Color colorSeleccionado = JColorChooser.showDialog(this, "Seleccione un color", Color.blue);
         lbl_contenido.setForeground(colorSeleccionado);
     }//GEN-LAST:event_btn_seleccionarMouseClicked
 
     private void btn_colorBGMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btn_colorBGMouseClicked
-         Color colorSeleccionado = JColorChooser.showDialog(this, "Seleccione un color",Color.blue);
+        Color colorSeleccionado = JColorChooser.showDialog(this, "Seleccione un color", Color.blue);
         lbl_contenido.setBackground(colorSeleccionado);
     }//GEN-LAST:event_btn_colorBGMouseClicked
 
@@ -582,46 +660,46 @@ public class Principal extends javax.swing.JFrame {
         Font fuente = lbl_contenido.getFont();
 
 //        String fontName  =  fuente.getFontName();
-        String fontName= txt_fuente.getText();
+        String fontName = txt_fuente.getText();
         int size = fuente.getSize();
         int style = fuente.getStyle();
 
-        Font nuevaFuente = new Font(fontName,style,size);
-        
+        Font nuevaFuente = new Font(fontName, style, size);
+
         lbl_contenido.setFont(nuevaFuente);
     }//GEN-LAST:event_btn_fuenteMouseClicked
 
     private void btn_tamanoMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btn_tamanoMouseClicked
         Font fuente = lbl_contenido.getFont();
 
-        String fontName  =  fuente.getFontName();
+        String fontName = fuente.getFontName();
         int size = Integer.parseInt(txt_tamano.getText());
         int style = fuente.getStyle();
 
-        Font nuevaFuente = new Font(fontName,style,size);
-        
+        Font nuevaFuente = new Font(fontName, style, size);
+
         lbl_contenido.setFont(nuevaFuente);
     }//GEN-LAST:event_btn_tamanoMouseClicked
 
     private void jcb_estiloActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jcb_estiloActionPerformed
         int pos = jcb_estilo.getSelectedIndex();
-        
+
         Font fuente = lbl_contenido.getFont();
 
-        String fontName  =  fuente.getFontName();
+        String fontName = fuente.getFontName();
         int size = fuente.getSize();
         int style;
 
-        if(pos==0){//texto plano
+        if (pos == 0) {//texto plano
             style = Font.PLAIN;
-        }else if(pos==1){// negrita 
+        } else if (pos == 1) {// negrita 
             style = Font.BOLD;
-        }else{// italica 
+        } else {// italica 
             style = Font.ITALIC;
         }
-        
-        Font nuevaFuente = new Font(fontName,style,size);
-        
+
+        Font nuevaFuente = new Font(fontName, style, size);
+
         lbl_contenido.setFont(nuevaFuente);
     }//GEN-LAST:event_jcb_estiloActionPerformed
 
@@ -629,39 +707,69 @@ public class Principal extends javax.swing.JFrame {
         System.out.println("Click en tabla");
         // Fila y columna seleccionada 
         int fila = jt_usuarios.getSelectedRow();
-        
+
         int col = jt_usuarios.getSelectedColumn();
-        lbl_fila.setText(""+fila);
-        lbl_columna.setText(""+col);
-        
+        lbl_fila.setText("" + fila);
+        lbl_columna.setText("" + col);
+
         // acceder al objeto que guardamos en la col 0 de la fila 
-        DefaultTableModel modeloTabla = (DefaultTableModel)jt_usuarios.getModel();
-        
-        if(fila!=-1 && col!=-1){
-            Usuario usuarioSeleccionado =  (Usuario)modeloTabla.getValueAt(fila, 0);
+        DefaultTableModel modeloTabla = (DefaultTableModel) jt_usuarios.getModel();
+
+        if (fila != -1 && col != -1) {
+            Usuario usuarioSeleccionado = (Usuario) modeloTabla.getValueAt(fila, 0);
             lbl_nombreTabla.setText(usuarioSeleccionado.getNombre());
             lbl_apellidoTabla.setText(usuarioSeleccionado.getApellido());
-            lbl_accesoTabla.setText(usuarioSeleccionado.getAcceso()+"");
+            lbl_accesoTabla.setText(usuarioSeleccionado.getAcceso() + "");
         }
-                
-        
+
+
     }//GEN-LAST:event_jt_usuariosMouseClicked
 
     private void jButton2MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jButton2MouseClicked
-        DefaultTableModel modeloTabla = (DefaultTableModel)jt_usuarios.getModel();
+        DefaultTableModel modeloTabla = (DefaultTableModel) jt_usuarios.getModel();
         int fila = jt_usuarios.getSelectedRow();
-        if(fila!=-1){
-            modeloTabla.removeRow(fila);    
+        if (fila != -1) {
+            modeloTabla.removeRow(fila);
             JOptionPane.showMessageDialog(this, "Fila eliminada :)");
-        }else{
-            JOptionPane.showMessageDialog(this, fila+ "No hay nada seleccionado :)");
+        } else {
+            JOptionPane.showMessageDialog(this, fila + "No hay nada seleccionado :)");
         }
-        
+
     }//GEN-LAST:event_jButton2MouseClicked
 
     private void jMenuItem2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem2ActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_jMenuItem2ActionPerformed
+
+    private void jMenuItem4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem4ActionPerformed
+        jd_pantallaSecundaria.setVisible(true);
+        jd_pantallaSecundaria.pack();
+        lbl_labelDialog.setText("Hola desde el jframe!!!");
+    }//GEN-LAST:event_jMenuItem4ActionPerformed
+
+    private void jButton3MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jButton3MouseClicked
+        txt_nombre.setText("");
+        txt_apellido.setText("");
+    }//GEN-LAST:event_jButton3MouseClicked
+
+    private void jPanel1MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jPanel1MouseClicked
+        if (evt.getButton() == MouseEvent.BUTTON1) {
+            System.out.println("IZQ");
+        } else if (evt.getButton() == MouseEvent.BUTTON2) {
+            System.out.println("SCROLL");
+        } else if (evt.getButton() == MouseEvent.BUTTON3) {
+            System.out.println("DERECHA");
+            int x = evt.getX();
+            int y = evt.getY();
+            jpm_opciones.show(jPanel1, x, y);
+        }
+
+
+    }//GEN-LAST:event_jPanel1MouseClicked
+
+    private void jMenuItem3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem3ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jMenuItem3ActionPerformed
 
     /**
      * @param args the command line arguments
@@ -706,6 +814,7 @@ public class Principal extends javax.swing.JFrame {
     private javax.swing.JButton btn_tamano;
     private javax.swing.JButton jButton1;
     private javax.swing.JButton jButton2;
+    private javax.swing.JButton jButton3;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel11;
@@ -726,6 +835,7 @@ public class Principal extends javax.swing.JFrame {
     private javax.swing.JMenuItem jMenuItem1;
     private javax.swing.JMenuItem jMenuItem2;
     private javax.swing.JMenuItem jMenuItem3;
+    private javax.swing.JMenuItem jMenuItem4;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
@@ -733,20 +843,26 @@ public class Principal extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel5;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
+    private javax.swing.JScrollPane jScrollPane3;
     private javax.swing.JTabbedPane jTabbedPane1;
     private javax.swing.JComboBox<String> jcb_acceso;
     private javax.swing.JComboBox<String> jcb_estilo;
+    private javax.swing.JDialog jd_pantallaSecundaria;
     private javax.swing.JList<String> jl_usuarios;
     private javax.swing.JMenu jm_opciones;
+    private javax.swing.JPopupMenu jpm_opciones;
+    private javax.swing.JTree jt_arbolUsuarios;
     private javax.swing.JTable jt_usuarios;
     private javax.swing.JLabel lbl_accesoTabla;
     private javax.swing.JLabel lbl_apellidoTabla;
     private javax.swing.JLabel lbl_columna;
     private javax.swing.JLabel lbl_contenido;
     private javax.swing.JLabel lbl_fila;
+    private javax.swing.JLabel lbl_labelDialog;
     private javax.swing.JLabel lbl_nombre;
     private javax.swing.JLabel lbl_nombreTabla;
     private javax.swing.JLabel lbl_pos;
+    private javax.swing.JMenuItem mi_abrir;
     private javax.swing.JTextField txt_apellido;
     private javax.swing.JTextField txt_fuente;
     private javax.swing.JTextField txt_nombre;
