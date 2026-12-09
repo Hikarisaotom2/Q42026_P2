@@ -190,6 +190,9 @@ public class Principal extends javax.swing.JFrame {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 jButton1MouseClicked(evt);
             }
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                jButton1MouseEntered(evt);
+            }
         });
 
         jLabel1.setText("Nombre");
@@ -346,6 +349,11 @@ public class Principal extends javax.swing.JFrame {
         lbl_accesoArbol.setText("jLabel22");
 
         jButton4.setText("Eliminar");
+        jButton4.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                jButton4MouseClicked(evt);
+            }
+        });
 
         jLabel18.setText("Tipo de nodo");
 
@@ -896,16 +904,63 @@ public class Principal extends javax.swing.JFrame {
                 lbl_tipoNodo.setText("Raiz");
             } else if (nodoSeleccionado.isLeaf()) {
                 lbl_tipoNodo.setText("Hoja");
+                //IMPORTANTE:  NO PODEMOS CASTEAR EL DefaultMutableTreeNode A UN USUARIO 
+                // RECORDEMOS QUE EL DEFAULTMUTABLETREENODE NO ES EL OBJETO SINO QUE  CONTIENE EL OBJETO
+                Object objetoSeleccionado = nodoSeleccionado.getUserObject();
+                if(objetoSeleccionado instanceof Usuario){ // No es obligatorio pero si recomendable usar instanceof en este caso 
+                    Usuario usuarioSeleccionado = (Usuario)objetoSeleccionado;
+//                    Usuario usuarioSeleccionado = (Usuario)nodoSeleccionado.getUserObject();
+                lbl_nombreArbol.setText(usuarioSeleccionado.getNombre());
+                lbl_apellidoArbol.setText(usuarioSeleccionado.getApellido());
+                lbl_accesoArbol.setText(usuarioSeleccionado.getAcceso()+"");
+                }
+
+                
             } else {
                 lbl_tipoNodo.setText("Nodo");
             }
-            //            nodoSeleccionado.getChildCount()
-            //nodoSeleccionado.getParent()
+           
+            
+            
 
         } else {
             System.out.println("No hay nada seleccionado!");
         }
     }//GEN-LAST:event_jt_arbolUsuariosMouseClicked
+
+    private void jButton1MouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jButton1MouseEntered
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jButton1MouseEntered
+
+    private void jButton4MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jButton4MouseClicked
+
+            
+            // Raiz -> getParent() == null 
+            // Hoja -> nodoSeleccionado.getChildCount() == 0 
+            // Nodo -> getPartent() == root
+            
+            if (jt_arbolUsuarios.getSelectionPath() != null) {
+              DefaultMutableTreeNode nodoSeleccionado = (DefaultMutableTreeNode) jt_arbolUsuarios.getSelectionPath().getLastPathComponent();
+              if(nodoSeleccionado.getParent() == null){
+                  JOptionPane.showMessageDialog(this, "No Podemos eliminar la raiz ");
+              }else if(nodoSeleccionado.getParent().getParent() == null){
+                  JOptionPane.showMessageDialog(this, "No Podemos eliminar Un nodo ");
+              }else if(nodoSeleccionado.getChildCount() == 0){
+                  // El nodo no se puede eliminar solo, lo debe hacer su padre 
+                 DefaultMutableTreeNode nodoPadre= (DefaultMutableTreeNode)nodoSeleccionado.getParent();
+                 nodoPadre.remove(nodoSeleccionado);
+                 JOptionPane.showMessageDialog(this, "Se elimino el nodo exitosamente");
+                 
+                 // Debemos actualizar el modelo para forzar que la vista se actualice 
+                 DefaultTreeModel modeloArbol = (DefaultTreeModel) jt_arbolUsuarios.getModel();
+                 modeloArbol.reload();
+                 
+              }
+              
+            }else{
+                JOptionPane.showMessageDialog(this, "No hay nada seleccionado para eliminar :( ");
+            }
+    }//GEN-LAST:event_jButton4MouseClicked
 
     /**
      * @param args the command line arguments
