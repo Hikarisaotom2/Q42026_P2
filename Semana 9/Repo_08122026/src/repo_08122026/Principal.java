@@ -5,8 +5,11 @@
 package repo_08122026;
 
 import java.io.BufferedReader;
+import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileReader;
+import java.io.FileWriter;
+import javax.swing.DefaultComboBoxModel;
 import javax.swing.JFileChooser;
 
 /**
@@ -20,6 +23,9 @@ public class Principal extends javax.swing.JFrame {
      */
     public Principal() {
         initComponents();
+        
+        DefaultComboBoxModel modelo = new DefaultComboBoxModel();
+        jcb_datos.setModel(modelo);
     }
 
     /**
@@ -54,6 +60,11 @@ public class Principal extends javax.swing.JFrame {
         });
 
         jButton2.setText("Guardar");
+        jButton2.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                jButton2MouseClicked(evt);
+            }
+        });
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -143,11 +154,16 @@ public class Principal extends javax.swing.JFrame {
                FileReader fr =  new FileReader(archivoSeleccionado);
                BufferedReader br = new BufferedReader(fr);
                
-               String linea = br.readLine();
+               String linea;
                
                 do {
                     linea = br.readLine();
-                    System.out.println(linea);
+                    String [] datos =  linea.split(",");
+                   String nombre = datos[0];
+                   String apellido = datos[1];
+                   Persona p = new Persona(nombre,apellido); 
+                     DefaultComboBoxModel modelo = (DefaultComboBoxModel)jcb_datos.getModel();
+                     modelo.addElement(p);
                     txt_archivo.append(linea+"\n");
                 } while (linea!=null);
                
@@ -162,6 +178,31 @@ public class Principal extends javax.swing.JFrame {
             System.out.println("No hay archivo para trabajar ");
         }
     }//GEN-LAST:event_jButton1MouseClicked
+
+    private void jButton2MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jButton2MouseClicked
+        JFileChooser fileChooser = new JFileChooser();
+        int resultado = fileChooser.showSaveDialog(this);
+        
+        if(resultado== JFileChooser.APPROVE_OPTION){// tene
+            File archivoSeleccionado = fileChooser.getSelectedFile();
+            
+            // FileReader BufferedReader 
+          try{
+              // formas de guardar/ crear archivos 
+              // 1 append mantiene el contenido iej y le agrega el nuevo contenido
+              // 2 override  borra el contenido del archivo y escribe el nuevo contenido 
+              //                                            true -> append false-> override
+                FileWriter fw = new FileWriter(archivoSeleccionado,true); // si no se incluye segundo aparamero, se asume que el archivo esta en modo override
+                BufferedWriter br = new BufferedWriter(fw); 
+                String contenido = txt_archivo.getText();
+                br.write(contenido);
+                br.close();
+          }catch(Exception e ){
+              System.out.println("No se pudo guardar el contenido");
+          }
+            
+        }
+    }//GEN-LAST:event_jButton2MouseClicked
 
     /**
      * @param args the command line arguments
