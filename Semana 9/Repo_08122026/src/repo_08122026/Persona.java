@@ -4,11 +4,13 @@
  */
 package repo_08122026;
 
+import java.io.Serializable;
+
 /**
  *
  * @author claudiacortes
  */
-public class Persona {
+public class Persona implements Serializable{
     private String nombre;
     private String apellido;
 
